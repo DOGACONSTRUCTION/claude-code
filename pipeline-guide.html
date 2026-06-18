@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DOGA Construction – Pipeline Submission Guide</title>
+  <style>
+    :root {
+      --brand:    #1a3c5e;
+      --accent:   #e8a020;
+      --light:    #f4f7fb;
+      --green:    #2e7d32;
+      --red:      #c62828;
+      --gray:     #64748b;
+      --border:   #d1d9e0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: var(--light);
+      color: #1a1a2e;
+      line-height: 1.6;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--brand);
+      color: #fff;
+      padding: 32px 40px 24px;
+      border-bottom: 5px solid var(--accent);
+    }
+    header h1 { font-size: 2rem; letter-spacing: 1px; }
+    header p  { margin-top: 6px; opacity: .85; font-size: .95rem; }
+    header .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: .75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-top: 10px;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+    }
+
+    /* ── LAYOUT ── */
+    main { max-width: 1100px; margin: 0 auto; padding: 40px 24px 80px; }
+
+    /* ── SECTION HEADERS ── */
+    .section-title {
+      background: var(--brand);
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 8px 8px 0 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: .5px;
+      margin-top: 36px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title .icon { font-size: 1.3rem; }
+
+    /* ── CARD ── */
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+      padding: 28px 30px;
+      margin-bottom: 4px;
+    }
+
+    /* ── SMS VERIFICATION BOX ── */
+    .sms-box {
+      background: #fff8e1;
+      border: 2px solid var(--accent);
+      border-radius: 10px;
+      padding: 22px 28px;
+      margin: 28px 0;
+    }
+    .sms-box h3 { color: var(--brand); margin-bottom: 14px; font-size: 1.1rem; }
+    .sms-box .step-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .sms-box .num {
+      background: var(--accent);
+      color: #fff;
+      border-radius: 50%;
+      min-width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: .9rem;
+      flex-shrink: 0;
+    }
+    .sms-box .step-text { padding-top: 4px; font-size: .95rem; }
+    .sms-box .note {
+      margin-top: 14px;
+      background: #fff3cd;
+      border-left: 4px solid var(--accent);
+      padding: 10px 14px;
+      font-size: .88rem;
+      border-radius: 0 6px 6px 0;
+    }
+
+    /* ── PIPELINE CARDS ── */
+    .pipeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 22px;
+      margin-top: 22px;
+    }
+    .pipeline-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+    }
+    .pipeline-card .pc-header {
+      background: var(--brand);
+      color: #fff;
+      padding: 13px 18px;
+      font-weight: 700;
+      font-size: .9rem;
+      letter-spacing: .5px;
+    }
+    .pipeline-card .pc-body { padding: 16px 18px; }
+    .pipeline-card .stage-list { list-style: none; }
+    .pipeline-card .stage-list li {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 0;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: .88rem;
+    }
+    .pipeline-card .stage-list li:last-child { border-bottom: none; }
+    .stage-dot {
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* ── MASTER FLOW ── */
+    .master-flow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+      margin-top: 18px;
+      align-items: center;
+    }
+    .mf-step {
+      background: #fff;
+      border: 2px solid var(--brand);
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--brand);
+      text-align: center;
+      min-width: 120px;
+    }
+    .mf-arrow {
+      font-size: 1.4rem;
+      color: var(--accent);
+      padding: 0 4px;
+      font-weight: 700;
+    }
+    .mf-lost {
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    /* ── FORM STEPS ── */
+    .form-steps { counter-reset: step; }
+    .form-step {
+      display: flex;
+      gap: 18px;
+      margin-bottom: 20px;
+      align-items: flex-start;
+    }
+    .form-step::before {
+      counter-increment: step;
+      content: counter(step);
+      background: var(--brand);
+      color: #fff;
+      border-radius: 50%;
+      min-width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: .95rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .form-step .fs-content h4 { font-size: .98rem; margin-bottom: 5px; color: var(--brand); }
+    .form-step .fs-content p  { font-size: .9rem; color: #444; }
+
+    /* ── URL CHIPS ── */
+    .url-chip {
+      display: inline-block;
+      background: var(--brand);
+      color: #fff;
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: .82rem;
+      font-family: monospace;
+      margin: 4px 4px 4px 0;
+      text-decoration: none;
+    }
+
+    /* ── STATUS TAGS ── */
+    .tag {
+      display: inline-block;
+      font-size: .75rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 12px;
+      margin-left: 6px;
+      text-transform: uppercase;
+      letter-spacing: .4px;
+    }
+    .tag-green  { background: #e8f5e9; color: var(--green); }
+    .tag-red    { background: #ffebee; color: var(--red); }
+    .tag-yellow { background: #fff8e1; color: #b45309; }
+    .tag-gray   { background: #f1f5f9; color: var(--gray); }
+
+    /* ── ALERT ── */
+    .alert {
+      background: #e3f2fd;
+      border-left: 4px solid var(--brand);
+      border-radius: 0 8px 8px 0;
+      padding: 14px 18px;
+      font-size: .9rem;
+      margin: 16px 0;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: .8rem;
+      color: var(--gray);
+      border-top: 1px solid var(--border);
+      margin-top: 60px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>DOGA Construction – CRM Pipeline Guide</h1>
+  <p>Step-by-step instructions for submitting customer information and navigating each pipeline in GoHighLevel.</p>
+  <span class="badge">Internal Operations Document</span>
+</header>
+
+<main>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- SECTION 1 – CONTACT FORM SUBMISSION + SMS VERIFICATION    -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <div class="section-title"><span class="icon">📋</span> How Customers Submit Their Info (Contact Forms)</div>
+  <div class="card">
+    <p>Customers can reach us through two pages on our website:</p>
+    <br />
+    <a class="url-chip" href="https://dogaconstruction.com/contact-us/" target="_blank">dogaconstruction.com/contact-us/</a>
+    <a class="url-chip" href="https://dogaconstruction.com/" target="_blank">dogaconstruction.com/</a>
+
+    <div class="alert" style="margin-top:20px;">
+      All forms are powered by <strong>GoHighLevel</strong>. When a customer submits the form they enter the <strong>MASTER CONTROL</strong> pipeline at the <em>NEW LEAD</em> stage and are simultaneously assigned to the <strong>LEAD TEAM SETTER STAGE</strong> pipeline for follow-up.
+    </div>
+
+    <div class="form-steps">
+      <div class="form-step">
+        <div class="fs-content">
+          <h4>Customer Fills Out the Form</h4>
+          <p>The customer enters their <strong>Full Name</strong>, <strong>Email Address</strong>, <strong>Phone Number</strong>, and a brief description of the project or service they need (roofing, windows, etc.).</p>
+        </div>
+      </div>
+      <div class="form-step">
+        <div class="fs-content">
+          <h4>SMS Number Verification (GoHighLevel)</h4>
+          <p>Immediately after the customer clicks <strong>Submit</strong>, GoHighLevel sends an automated SMS to the phone number they provided. The text reads something like:<br /><br /><em>"Hi [Name], thanks for reaching out to DOGA Construction! Please reply YES to confirm your number and allow us to contact you."</em></p>
+        </div>
+      </div>
+      <div class="form-step">
+        <div class="fs-content">
+          <h4>Customer Replies to Verify</h4>
+          <p>The customer must reply to the SMS to confirm their phone number is valid and that they consent to being contacted. <strong>Until they reply, the lead remains unverified.</strong> GoHighLevel marks the contact as SMS-verified once they respond.</p>
+        </div>
+      </div>
+      <div class="form-step">
+        <div class="fs-content">
+          <h4>Contact is Created in GoHighLevel</h4>
+          <p>A new contact record is created automatically in GHL with all submitted details. The lead is tagged and placed into the correct pipeline stage.</p>
+        </div>
+      </div>
+      <div class="form-step">
+        <div class="fs-content">
+          <h4>Setter Team is Notified</h4>
+          <p>The appointment setter team receives a notification (SMS/email/GHL task) to contact the new lead within the first hour. The lead appears in the <strong>LEAD TEAM SETTER STAGE</strong> pipeline under <em>New Lead</em>.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SMS Verification Detail Box -->
+    <div class="sms-box">
+      <h3>📱 SMS Verification – Detailed Steps</h3>
+      <div class="step-row"><div class="num">1</div><div class="step-text">Customer submits the form on the website.</div></div>
+      <div class="step-row"><div class="num">2</div><div class="step-text">GHL automation fires instantly: an SMS is sent to the customer's phone number asking them to confirm.</div></div>
+      <div class="step-row"><div class="num">3</div><div class="step-text">Customer replies <strong>YES</strong> (or the keyword configured in your automation) to the text message.</div></div>
+      <div class="step-row"><div class="num">4</div><div class="step-text">GHL marks the contact as <strong>SMS Verified</strong> and updates the contact record.</div></div>
+      <div class="step-row"><div class="num">5</div><div class="step-text">The pipeline stage moves from <em>New Lead</em> → <em>Call 1</em> (setter begins outreach).</div></div>
+      <div class="note">
+        ⚠️ <strong>If the customer does NOT reply:</strong> The lead stays unverified. The setter should attempt a manual call. After 3 unanswered attempts, the lead moves to <em>No Answer</em> or <em>Out Of Reach</em>.
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- SECTION 2 – MASTER CONTROL FLOW                           -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <div class="section-title"><span class="icon">🗺️</span> Master Control – Overall Lead Journey</div>
+  <div class="card">
+    <p>Every lead flows through the <strong>MASTER CONTROL</strong> pipeline. Each stage represents a hand-off to a specialized sub-pipeline.</p>
+    <div class="master-flow">
+      <div class="mf-step">NEW LEAD</div>
+      <div class="mf-arrow">→</div>
+      <div class="mf-step">APPOINTMENT SETTER STAGE</div>
+      <div class="mf-arrow">→</div>
+      <div class="mf-step">ESTIMATING STAGE</div>
+      <div class="mf-arrow">→</div>
+      <div class="mf-step">SALES STAGE</div>
+      <div class="mf-arrow">→</div>
+      <div class="mf-step">FINANCING STAGE</div>
+      <div class="mf-arrow">→</div>
+      <div class="mf-step">ADMINISTRATIVE STAGE</div>
+      <div class="mf-arrow">→</div>
+      <div class="mf-step">FIELD STAGE</div>
+      <div class="mf-arrow">→</div>
+      <div class="mf-step">FINISH ✅</div>
+      <div class="mf-arrow" style="color:var(--red)">↘</div>
+      <div class="mf-step mf-lost">LOST ❌</div>
+    </div>
+    <p style="margin-top:16px; font-size:.88rem; color:var(--gray);">Note: FREELANCER STAGE is an alternate path for subcontractor-handled jobs.</p>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- SECTION 3 – ALL PIPELINES STEP BY STEP                    -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <div class="section-title"><span class="icon">🔄</span> All Pipeline Stage-by-Stage Breakdowns</div>
+  <div class="card">
+    <div class="pipeline-grid">
+
+      <!-- LEAD TEAM SETTER STAGE -->
+      <div class="pipeline-card">
+        <div class="pc-header">1. LEAD TEAM SETTER STAGE</div>
+        <div class="pc-body">
+          <p style="font-size:.82rem;color:var(--gray);margin-bottom:12px;">Entry: Web form submission or manual import. Setter team manages this pipeline.</p>
+          <ul class="stage-list">
+            <li><span class="stage-dot"></span>New Lead – Contact enters from form/SMS verification</li>
+            <li><span class="stage-dot"></span>Call 1 – First outreach attempt</li>
+            <li><span class="stage-dot"></span>Call 2 – Second attempt</li>
+            <li><span class="stage-dot"></span>Call 3 – Third attempt</li>
+            <li><span class="stage-dot"></span>Calling Process – Active engagement</li>
+            <li><span class="stage-dot"></span>Disqualified On Call <span class="tag tag-red">LOST</span></li>
+            <li><span class="stage-dot"></span>No Answer <span class="tag tag-yellow">HOLD</span></li>
+            <li><span class="stage-dot"></span>Out Of Reach <span class="tag tag-yellow">HOLD</span></li>
+            <li><span class="stage-dot"></span>Scheduled Appointment <span class="tag tag-green">WIN</span></li>
+            <li><span class="stage-dot"></span>Reschedule Needed</li>
+            <li><span class="stage-dot"></span>Estimate Pending</li>
+            <li><span class="stage-dot"></span>Estimate Pending To Be Sent</li>
+            <li><span class="stage-dot"></span>Estimate Sent</li>
+            <li><span class="stage-dot"></span>Financing Pending</li>
+            <li><span class="stage-dot"></span>Financing Approved <span class="tag tag-green">WIN</span></li>
+            <li><span class="stage-dot"></span>Financing Denied <span class="tag tag-red">LOST</span></li>
+            <li><span class="stage-dot"></span>Follow Up Needed</li>
+            <li><span class="stage-dot"></span>Partially Qualified</li>
+            <li><span class="stage-dot"></span>Inspection No Show</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- CANVASSING SETTER STAGE -->
+      <div class="pipeline-card">
+        <div class="pc-header">2. CANVASSING SETTER STAGE</div>
+        <div class="pc-body">
+          <p style="font-size:.82rem;color:var(--gray);margin-bottom:12px;">Entry: Door-to-door canvassing leads. Setter follows up by phone.</p>
+          <ul class="stage-list">
+            <li><span class="stage-dot"></span>New Lead</li>
+            <li><span class="stage-dot"></span>Call 1</li>
+            <li><span class="stage-dot"></span>Call 2</li>
+            <li><span class="stage-dot"></span>Call 3</li>
+            <li><span class="stage-dot"></span>Calling Process</li>
+            <li><span class="stage-dot"></span>Disqualified On Call <span class="tag tag-red">LOST</span></li>
+            <li><span class="stage-dot"></span>Pending Confirmation</li>
+            <li><span class="stage-dot"></span>Scheduled Appointment <span class="tag tag-green">WIN</span></li>
+            <li><span class="stage-dot"></span>Reschedule Needed</li>
+            <li><span class="stage-dot"></span>Follow Up Needed</li>
+            <li><span class="stage-dot"></span>Partially Qualified</li>
+            <li><span class="stage-dot"></span>Inspection No Show</li>
+            <li><span class="stage-dot"></span>DND <span class="tag tag-red">STOP</span></li>
+            <li><span class="stage-dot"></span>No Answer</li>
+            <li><span class="stage-dot"></span>Out Of Reach</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- CANVASSING NEW CUSTOMER STAGE -->
+      <div class="pipeline-card">
+        <div class="pc-header">3. CANVASSING NEW CUSTOMER STAGE</div>
+        <div class="pc-body">
+          <p style="font-size:.82rem;color:var(--gray);margin-bottom:12px;">Entry: Canvassing contacts not yet in system. Tracks early sales funnel.</p>
+          <ul class="stage-list">
+            <li><span class="stage-dot"></span>Lead – Initial contact made</li>
+            <li><span class="stage-dot"></span>Potential Client – Showed interest</li>
+            <li><span class="stage-dot"></span>Appointments – Visit scheduled</li>
+            <li><span class="stage-dot"></span>Pending Sales / Appointments</li>
+            <li><span class="stage-dot"></span>Sold <span class="tag tag-green">WON</span></li>
+            <li><span class="stage-dot"></span>Database <span class="tag tag-gray">NURTURE</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- CANVASSING DATABASE STAGE -->
+      <div class="pipeline-card">
+        <div class="pc-header">4. CANVASSING DATABASE STAGE</div>
+        <div class="pc-body">
+          <p style="font-size:.82rem;color:var(--gray);margin-bottom:12px;">Entry: Returning or long-term canvassing prospects.</p>
+          <ul class="stage-list">
+            <li><span class="stage-dot"></span>New Appointment</li>
+            <li><span class="stage-dot"></span>Visit 1</li>
+            <li><span class="stage-dot"></span>Visit 2</li>
+            <li><span class="stage-dot"></span>Windows Quote</li>
+            <li><span class="stage-dot"></span>Financing Needed</li>
+            <li><span class="stage-dot"></span>Financing Pending</li>
+            <li><span class="stage-dot"></span>Financing Approved <span class="tag tag-green">WIN</span></li>
+            <li><span class="stage-dot"></span>Financing Denied <span class="tag tag-red">LOST</span></li>
+            <li><span class="stage-dot"></span>Deposit Pending</li>
+            <li><span class="stage-dot"></span>Deposit Received <span class="tag tag-green">WIN</span></li>
+            <li><span class="stage-dot"></span>MySafeFloridaHome Pending</li>
+            <li><span class="stage-dot"></span>MySafeFloridaHome Denied <span class="tag tag-red">LOST</span></li>
+            <li><span class="stage-dot"></span>MySafeFloridaHome Approved <span class="tag tag-green">WIN</span></li>
+            <li><span class="stage-dot"></span>Sold <span class="tag tag-green">WON</span></li>
+            <li><span class="stage-dot"></span>Follow Up <span class="tag tag-yellow">HOLD</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- CANVASSING SALES STAGE -->
+      <div class="pipeline-card">
+        <div class="pc-header">5. CANVASSING SALES STAGE</div>
+        <div class="pc-body">
+          <p style="font-size:.82rem;color:var(--gray);margin-bottom:12px;">Entry: Canvassing lead handed off to sales rep for in-home visits.</p>
+          <ul class="stage-list">
+            <li><span class="stage-dot"></span>New Appointment</li>
+            <li><span class="stage-dot"></span>Visit 1 – First in-home visit</li>
+            <li><span class="stage-dot"></span>Visit 2 – Second visit / closing</li>
+            <li><span class="stage-dot"></span>Windows Quote</li>
+            <li><span class="stage-dot"></span>Financing Needed</li>
+            <li><span class="stage-dot"></span>Financing Pending</li>
+            <li><span class="stage-dot"></span>Financing Approved <span class="tag tag-green">WIN</span></li>
+            <li><span class="stage-dot"></span>Financing Denied <span class="tag tag-red">LOST</span></li>
+            <li><span class="stage-dot"></span>Deposit Pending</li>
+            <li><span class="stage-dot"></span>Deposit Received <span class="tag tag-green">WIN</span></li>
+            <li><span class="stage-dot"></span>MySafeFloridaHome Pending</li>
+            <li><span class="stage-dot"></span>MySafeFloridaHome Denied <span class="tag tag-red">LOST</span></li>
+            <li><span class="stage-dot"></span>MySafeFloridaHome Approved <span class="tag tag-green">WIN</span></li>
+            <li><span class="stage-dot"></span>Sold <span class="tag tag-green">WON</span></li>
+            <li><span class="stage-dot"></span>Follow Up <span class="tag tag-yellow">HOLD</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ESTIMATING STAGE -->
+      <div class="pipeline-card">
+        <div class="pc-header">6. ESTIMATING STAGE</div>
+        <div class="pc-body">
+          <p style="font-size:.82rem;color:var(--gray);margin-bottom:12px;">Entry: Lead qualified by setter. Estimator prepares and delivers quote.</p>
+          <ul class="stage-list">
+            <li><span class="stage-dot"></span>Estimate Needed – Estimator assigned</li>
+            <li><span class="stage-dot"></span>Estimate Shared – Reviewed internally</li>
+            <li><span class="stage-dot"></span>Estimate Sent – Customer received quote</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SALES STAGE -->
+      <div class="pipeline-card">
+        <div class="pc-header">7. SALES STAGE</div>
+        <div class="pc-body">
+          <p style="font-size:.82rem;color:var(--gray);margin-bottom:12px;">Entry: Estimate delivered. Sales rep closes the deal.</p>
+          <ul class="stage-list">
+            <li><span class="stage-dot"></span>New Appointment</li>
+            <li><span class="stage-dot"></span>Visit 1</li>
+            <li><span class="stage-dot"></span>Visit 2</li>
+            <li><span class="stage-dot"></span>Windows Quote</li>
+            <li><span class="stage-dot"></span>Financing Needed</li>
+            <li><span class="stage-dot"></span>Financing Pending</li>
+            <li><span class="stage-dot"></span>Financing Approved <span class="tag tag-green">WIN</span></li>
+            <li><span class="stage-dot"></span>Financing Denied <span class="tag tag-red">LOST</span></li>
+            <li><span class="stage-dot"></span>Material Pending</li>
+            <li><span class="stage-dot"></span>Deposit Pending</li>
+            <li><span class="stage-dot"></span>Deposit Received <span class="tag tag-green">WIN</span></li>
+            <li><span class="stage-dot"></span>MySafeFloridaHome Pending</li>
+            <li><span class="stage-dot"></span>MySafeFloridaHome Denied <span class="tag tag-red">LOST</span></li>
+            <li><span class="stage-dot"></span>MySafeFloridaHome Approved <span class="tag tag-green">WIN</span></li>
+            <li><span class="stage-dot"></span>Sold <span class="tag tag-green">WON</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- FINANCING STAGE -->
+      <div class="pipeline-card">
+        <div class="pc-header">8. FINANCING STAGE</div>
+        <div class="pc-body">
+          <p style="font-size:.82rem;color:var(--gray);margin-bottom:12px;">Entry: Customer needs financing to proceed. Finance team manages application.</p>
+          <ul class="stage-list">
+            <li><span class="stage-dot"></span>Financing Needed – Application to be submitted</li>
+            <li><span class="stage-dot"></span>Financing Pending – Under review by lender</li>
+            <li><span class="stage-dot"></span>Financing Approved <span class="tag tag-green">PROCEED</span></li>
+            <li><span class="stage-dot"></span>Financing Denied <span class="tag tag-red">LOST</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ADMINISTRATIVE STAGE -->
+      <div class="pipeline-card">
+        <div class="pc-header">9. ADMINISTRATIVE STAGE</div>
+        <div class="pc-body">
+          <p style="font-size:.82rem;color:var(--gray);margin-bottom:12px;">Entry: Deal is sold. Admin team handles paperwork, permits, and approvals.</p>
+          <ul class="stage-list">
+            <li><span class="stage-dot"></span>DocuSign Pending – Contract to be signed</li>
+            <li><span class="stage-dot"></span>Material Pending – Materials ordered</li>
+            <li><span class="stage-dot"></span>Signature Pending NOC & Otros Pendiente</li>
+            <li><span class="stage-dot"></span>HOA Aprobación – HOA approval needed</li>
+            <li><span class="stage-dot"></span>MySafeFloridaHome Pending</li>
+            <li><span class="stage-dot"></span>MySafeFloridaHome Approved <span class="tag tag-green">WIN</span></li>
+            <li><span class="stage-dot"></span>MySafeFloridaHome Denied <span class="tag tag-red">LOST</span></li>
+            <li><span class="stage-dot"></span>Permit Pending – Submitted to city/county</li>
+            <li><span class="stage-dot"></span>Permit Registered – Permit number obtained</li>
+            <li><span class="stage-dot"></span>Permit Approved <span class="tag tag-green">READY</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ROOF FIELD STAGE -->
+      <div class="pipeline-card">
+        <div class="pc-header">10. ROOF FIELD STAGE</div>
+        <div class="pc-body">
+          <p style="font-size:.82rem;color:var(--gray);margin-bottom:12px;">Entry: Permit approved. Field crew schedules and completes roofing installation.</p>
+          <ul class="stage-list">
+            <li><span class="stage-dot"></span>Installation Date Pending – Scheduling crew</li>
+            <li><span class="stage-dot"></span>Pending Installation – Date set, awaiting work</li>
+            <li><span class="stage-dot"></span>Completed – Job finished</li>
+            <li><span class="stage-dot"></span>Pending Final Payment – Invoice sent</li>
+            <li><span class="stage-dot"></span>Pagado <span class="tag tag-green">PAID ✅</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- WINDOWS FIELD STAGE -->
+      <div class="pipeline-card">
+        <div class="pc-header">11. WINDOWS FIELD STAGE</div>
+        <div class="pc-body">
+          <p style="font-size:.82rem;color:var(--gray);margin-bottom:12px;">Entry: Permit approved. Windows team schedules measurement and installation.</p>
+          <ul class="stage-list">
+            <li><span class="stage-dot"></span>Measuring Appointment – Measure windows on-site</li>
+            <li><span class="stage-dot"></span>Production Request – Order placed to manufacturer</li>
+            <li><span class="stage-dot"></span>Windows Produced – Windows ready</li>
+            <li><span class="stage-dot"></span>Installation Date Pending</li>
+            <li><span class="stage-dot"></span>Pending Installation</li>
+            <li><span class="stage-dot"></span>Completed – Installation done</li>
+            <li><span class="stage-dot"></span>Final Payment Pending</li>
+            <li><span class="stage-dot"></span>Paid <span class="tag tag-green">PAID ✅</span></li>
+          </ul>
+        </div>
+      </div>
+
+    </div><!-- /pipeline-grid -->
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- SECTION 4 – QUICK REFERENCE TABLE                         -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <div class="section-title"><span class="icon">📌</span> Quick Reference – Who Owns Each Pipeline</div>
+  <div class="card">
+    <table style="width:100%;border-collapse:collapse;font-size:.88rem;">
+      <thead>
+        <tr style="background:var(--brand);color:#fff;">
+          <th style="padding:10px 14px;text-align:left;">Pipeline</th>
+          <th style="padding:10px 14px;text-align:left;">Responsible Team</th>
+          <th style="padding:10px 14px;text-align:left;">Lead Source</th>
+          <th style="padding:10px 14px;text-align:left;">Next Hand-off</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:10px 14px;font-weight:600;">Lead Team Setter Stage</td>
+          <td style="padding:10px 14px;">Setter Team</td>
+          <td style="padding:10px 14px;">Website Forms, Ads</td>
+          <td style="padding:10px 14px;">Estimating Stage</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border);background:#f9fafb;">
+          <td style="padding:10px 14px;font-weight:600;">Canvassing Setter Stage</td>
+          <td style="padding:10px 14px;">Canvassing Setter</td>
+          <td style="padding:10px 14px;">Door-to-Door</td>
+          <td style="padding:10px 14px;">Canvassing Sales Stage</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:10px 14px;font-weight:600;">Canvassing New Customer Stage</td>
+          <td style="padding:10px 14px;">Canvassing Team</td>
+          <td style="padding:10px 14px;">New D2D Contacts</td>
+          <td style="padding:10px 14px;">Canvassing Sales Stage</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border);background:#f9fafb;">
+          <td style="padding:10px 14px;font-weight:600;">Canvassing Database Stage</td>
+          <td style="padding:10px 14px;">Canvassing Team</td>
+          <td style="padding:10px 14px;">Returning D2D Contacts</td>
+          <td style="padding:10px 14px;">Sales Stage</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:10px 14px;font-weight:600;">Canvassing Sales Stage</td>
+          <td style="padding:10px 14px;">Canvassing Sales Rep</td>
+          <td style="padding:10px 14px;">Canvassing Setter</td>
+          <td style="padding:10px 14px;">Administrative Stage</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border);background:#f9fafb;">
+          <td style="padding:10px 14px;font-weight:600;">Estimating Stage</td>
+          <td style="padding:10px 14px;">Estimator</td>
+          <td style="padding:10px 14px;">Setter (Scheduled Appt)</td>
+          <td style="padding:10px 14px;">Sales Stage</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:10px 14px;font-weight:600;">Sales Stage</td>
+          <td style="padding:10px 14px;">Sales Rep</td>
+          <td style="padding:10px 14px;">Estimating Stage</td>
+          <td style="padding:10px 14px;">Financing / Admin Stage</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border);background:#f9fafb;">
+          <td style="padding:10px 14px;font-weight:600;">Financing Stage</td>
+          <td style="padding:10px 14px;">Finance Team</td>
+          <td style="padding:10px 14px;">Sales Stage</td>
+          <td style="padding:10px 14px;">Administrative Stage</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:10px 14px;font-weight:600;">Administrative Stage</td>
+          <td style="padding:10px 14px;">Admin / Office Team</td>
+          <td style="padding:10px 14px;">Sales Stage (Deposit Received)</td>
+          <td style="padding:10px 14px;">Roof or Windows Field Stage</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border);background:#f9fafb;">
+          <td style="padding:10px 14px;font-weight:600;">Roof Field Stage</td>
+          <td style="padding:10px 14px;">Roofing Crew</td>
+          <td style="padding:10px 14px;">Admin Stage (Permit Approved)</td>
+          <td style="padding:10px 14px;">Master Control: FINISH</td>
+        </tr>
+        <tr>
+          <td style="padding:10px 14px;font-weight:600;">Windows Field Stage</td>
+          <td style="padding:10px 14px;">Windows Crew</td>
+          <td style="padding:10px 14px;">Admin Stage (Permit Approved)</td>
+          <td style="padding:10px 14px;">Master Control: FINISH</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</main>
+
+<footer>
+  DOGA Construction &nbsp;|&nbsp; Internal CRM Guide &nbsp;|&nbsp; Powered by GoHighLevel &nbsp;|&nbsp; Last updated: June 2026
+</footer>
+
+</body>
+</html>
